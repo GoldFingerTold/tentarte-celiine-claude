@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de administración — Tentarte</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=1">
+<link rel="stylesheet" href="/admin/admin.css?v=1">
+</head>
+<body class="admin-body">
+
+<section id="login-screen" class="login-screen">
+  <form id="login-form" class="login-card">
+    <p class="kicker">Panel privado</p>
+    <h1 style="font-family:var(--font-display); color:var(--accent);">Tentarte</h1>
+    <p class="login-hint">Ingresá la contraseña de administración para editar el sitio.</p>
+    <input type="password" id="login-password" placeholder="Contraseña" required autofocus>
+    <button type="submit" class="btn btn-primary">Entrar</button>
+    <p class="form-status" id="login-status"></p>
+    <button type="button" id="forgot-toggle" class="link-btn">¿Olvidaste tu contraseña?</button>
+  </form>
+
+  <form id="recover-form" class="login-card" hidden>
+    <p class="kicker">Recuperar acceso</p>
+    <h1 style="font-family:var(--font-display); color:var(--accent);">Tentarte</h1>
+    <p class="login-hint">
+      Pedí la clave de recuperación a quien configuró el hosting (variable de entorno
+      <code>ADMIN_RECOVERY_KEY</code>). Al confirmar, la contraseña del panel queda igual
+      a lo que tenga cargado <code>ADMIN_PASSWORD</code> en ese momento.
+    </p>
+    <input type="password" id="recover-key" placeholder="Clave de recuperación" required>
+    <button type="submit" class="btn btn-primary">Restablecer contraseña</button>
+    <p class="form-status" id="recover-status"></p>
+    <button type="button" id="recover-back" class="link-btn">Volver al login</button>
+  </form>
+</section>
+
+<div id="admin-app" class="admin-app" hidden>
+  <header class="admin-header">
+    <div>
+      <p class="kicker">Panel de administración</p>
+      <h1 style="font-family:var(--font-display); color:var(--accent);">Tentarte</h1>
+    </div>
+    <div class="admin-header-actions">
+      <a href="/" target="_blank" class="btn-ghost">Ver el sitio ↗</a>
+      <button id="logout-btn" class="btn-ghost">Salir</button>
+    </div>
+  </header>
+
+  <nav class="admin-tabs">
+    <button class="admin-tab active" data-tab="textos">Textos</button>
+    <button class="admin-tab" data-tab="fotos">Fotos</button>
+    <button class="admin-tab" data-tab="colaboraciones">Colaboraciones</button>
+    <button class="admin-tab" data-tab="mensajes">Mensajes</button>
+    <button class="admin-tab" data-tab="cuenta">Cuenta</button>
+  </nav>
+
+  <main class="admin-main">
+
+    <!-- ---------- TEXTOS ---------- -->
+    <section id="tab-textos" class="admin-panel active">
+      <form id="content-form"></form>
+    </section>
+
+    <!-- ---------- FOTOS ---------- -->
+    <section id="tab-fotos" class="admin-panel">
+      <div class="admin-card">
+        <h2>Foto de portada</h2>
+        <p class="admin-hint">Aparece de fondo en la portada del sitio. Si no cargás ninguna, queda un degradé de marca (dorado/vino) en su lugar.</p>
+        <div class="image-replace" data-key="banner_image">
+          <img class="image-preview" alt="Portada actual">
+          <label class="btn-ghost file-btn">
+            Cambiar imagen
+            <input type="file" accept="image/*" class="image-input">
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- COLABORACIONES ---------- -->
+    <section id="tab-colaboraciones" class="admin-panel">
+      <div class="admin-card">
+        <h2>Agregar colaboración</h2>
+        <form id="colab-add-form">
+          <div class="field">
+            <label for="ca-nombre">Nombre</label>
+            <input type="text" id="ca-nombre" required>
+          </div>
+          <div class="field">
+            <label for="ca-descripcion">Descripción (opcional)</label>
+            <input type="text" id="ca-descripcion">
+          </div>
+          <div class="field">
+            <label for="ca-contacto">Contacto (teléfono, opcional)</label>
+            <input type="text" id="ca-contacto">
+          </div>
+          <div class="field">
+            <label for="ca-url">Link (Instagram, WhatsApp, etc. - opcional)</label>
+            <input type="text" id="ca-url">
+          </div>
+          <button type="submit" class="btn btn-primary">Agregar</button>
+          <p class="form-status" id="colab-add-status"></p>
+        </form>
+      </div>
+
+      <div class="admin-card">
+        <h2>Colaboraciones cargadas</h2>
+        <div id="colab-list" class="social-list"></div>
+      </div>
+    </section>
+
+    <!-- ---------- MENSAJES ---------- -->
+    <section id="tab-mensajes" class="admin-panel">
+      <div class="admin-card">
+        <h2>Mensajes de contacto</h2>
+        <p class="admin-hint">Lo que la gente envía desde el formulario de contacto del sitio.</p>
+        <div id="messages-list" class="messages-list"></div>
+      </div>
+    </section>
+
+    <!-- ---------- CUENTA ---------- -->
+    <section id="tab-cuenta" class="admin-panel">
+      <div class="admin-card" style="max-width: 480px;">
+        <h2>Cambiar contraseña</h2>
+        <p class="admin-hint">La vas a necesitar la próxima vez que entres a este panel — guardala en un lugar seguro.</p>
+        <form id="password-form">
+          <div class="field">
+            <label for="pw-current">Contraseña actual</label>
+            <input type="password" id="pw-current" name="currentPassword" required autocomplete="current-password">
+          </div>
+          <div class="field">
+            <label for="pw-new">Contraseña nueva (mínimo 8 caracteres)</label>
+            <input type="password" id="pw-new" name="newPassword" required minlength="8" autocomplete="new-password">
+          </div>
+          <div class="field">
+            <label for="pw-confirm">Repetir contraseña nueva</label>
+            <input type="password" id="pw-confirm" required minlength="8" autocomplete="new-password">
+          </div>
+          <button type="submit" class="btn btn-primary">Cambiar contraseña</button>
+          <p class="form-status" id="password-status"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="/js/config.js?v=1"></script>
+<script src="/admin/admin.js?v=1"></script>
+</body>
+</html>
